@@ -4,6 +4,15 @@ Netværkstegning (skal åbnes i draw.io): [link](https://itrelation-my.sharepoin
 
 
 
+
+![](https://i.imgur.com/6cvModA.jpg)
+
+
+
+
+
+
+
 * 1 Eleven kan redegøre for typiske sårbarheder, der er i sikkerheden på et netværk.
 * 2 Eleven kan konfigurere Lag 2 og 3 enheder inden for et netværksområde, hvor der eksempelvis anvendes Switch sikkerhedsfaciliteter og IOS.
 * 3 Eleven kan konfigurere logging f.eks. Syslog, SNMP client på switche og routere samt implementere NTP i et LAN.
