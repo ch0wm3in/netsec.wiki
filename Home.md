@@ -1,1 +1,1 @@
-Welcome to the netsec wiki!
+![](https://www.netsec.colostate.edu/img/NetSec_Banner.png)
