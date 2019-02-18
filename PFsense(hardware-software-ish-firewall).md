@@ -17,10 +17,15 @@ Som det første kører vi 172.16.0.0/12 subnet i begge sites, som så er yderlig
 Vi har valgt ikke at give hvert VLAN en Zone på Firewall, derfor kører ting som Monitornet/Managment net, Klient net og Server net via LAN zonen, hvis de eksempelvis skal ud på Internettet, dog vil pakker aldrig nå Firewall hvis der routes imellem disse subnets, da det håndteres af vores Layer 3 switches.(Dette gælder ikke DMZ!)
 
 For at kunne få disse subnets ud af PF eller over til andres steder, skal de defineres som regel.
-Under hver zone på PFsense, har man en zone hvor i der kan laves regler, ligesom man kender de fra Cisco ACL, vil der være implicit deny, hvis ingen regel matcher. 
+Under hver zone på PFsense, har man en zone hvor i der kan laves regler, ligesom man kender det fra Cisco ACL, vil der være implicit deny, hvis ingen regel matcher. 
 
 ![](https://i.imgur.com/dn1dZBF.png)
 
 I ovenstående regel har vi tilladt 172.16.0.0/16 net udfra LAN zonen, som er linket til et fysisk interface der går i 172.16.10.0/24 net.
 
-Her er PF01 sat som 172.16.10.1, og så har SW01 et Routing-SVI med IP 172.16.10.2 
+Her er PF01 sat som 172.16.10.1, og så har SW01 et Routing-SVI med IP 172.16.10.2
+
+SW01 har Connected-locally router imellem VLAN's og PF01 som gateway-of-last-resort. 
+
+På PF01, har vi lavet statiske ruter ind til de subnets den ikke selv router
+![](https://i.imgur.com/U4OBkig.png)
