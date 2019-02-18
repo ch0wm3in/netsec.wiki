@@ -20,9 +20,12 @@ For nemhedens skyld har vi brugt Gruppen "Domain Admin" som gruppen der får adg
 4. Når de ønskede brugere og grupper er oprettet kan man begynde at opsætte radius serveren.
 Det første man skal gøre under denne opsætning er at registrere serveren i domænet ved at højre klikke på NPS (local), som vist på nedestående billede.
 
-![](https://i.imgur.com/iOjvxcN.png)
+[<img src="https://i.imgur.com/iOjvxcNl.png">](https://i.imgur.com/iOjvxcNl.png)
 
-5. Efter serveren er registreret i domænet tilføjes en "Radius Client" Med et Navn "Friendly name" der bedst identificere enheden der skal forbinde. Herefter tilføjes IP-Adressen på enheden der kommer til at forbinde til serveren. Denne IP-adresse kan enten være en spicifik adresse eller et range af adresser. En spicifik adresse skrives bare som "172.16.100.1" (Som vi har brugt) eller for et range af adresser kan det defineres som "172.16.100.0/24" eller "172.16.0.0/16" alt efter ens opsætning og hvad man har brug for. Jo færre adresser man tilføjer som har adgang jo bedre og sikre er det. 
+5. Efter serveren er registreret i domænet tilføjes en "Radius Client" Med et Navn "Friendly name" der bedst identificere enheden der skal forbinde. Herefter tilføjes IP-Adressen på enheden der kommer til at forbinde til serveren. Denne IP-adresse kan enten være en spicifik adresse eller et range af adresser. En spicifik adresse skrives bare som "172.16.100.1" (Som vi har brugt) eller for et range af adresser kan det defineres som "172.16.100.0/24" eller "172.16.0.0/16" alt efter ens opsætning og hvad man har brug for. Jo færre adresser man tilføjer som har adgang jo bedre og sikre er det. Se billede nedenfor for denne opsætning (Klik for større billede)
+
+[<img src="https://i.imgur.com/0z1JyHMm.png">](https://i.imgur.com/0z1JyHM.png)
 
 6. Efter man har tilføjet de ønskede Radius Clienter, opsættes en "Network Policy". Hvor Radius Clienter spicificere hvilke IP-Adresser der har adgang, så skal man i sin policy spicificere hvem der har adgang samt, hvilke rettigheder de skal have på enheden.
 Vi har brugt 
+
