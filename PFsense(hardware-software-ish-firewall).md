@@ -11,4 +11,4 @@ Pr. default vil WAN prøve at trække en IP via DHCP, dette kan først ændres s
 Efter ovenstående sætter man LAN zonen op, her vil den pr. default sætte 192.168.1.0/24 som standard subnet, og give en DHCP service hertil. 
 Dette kan også først ændres efter initial setup. 
 
-# 
+# Vores ændringer
