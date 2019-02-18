@@ -5,7 +5,7 @@ WAN og LAN
 
 Man vil på shell blive præsenteret for en guided opsætning som spørger efter hvilket interface der hvad. 
 
-![](https://lh3.googleusercontent.com/PGCR6xMTFtSc1qMFDotuvQPFTJr_DaYrNfkVZo4ty-0w4BrApx9pWZxUfgu-QgVN2I0NMrr5EodnJVlF5pc8=s1024)
+![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhxWjAplVVcQ84ZzoZxrmS3uczE4OtCJ5CqnX8RMf-QcslACPuAQ)
 
 Pr. default vil WAN prøve at trække en IP via DHCP, dette kan først ændres senere.
 
