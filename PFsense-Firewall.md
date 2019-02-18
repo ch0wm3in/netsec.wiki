@@ -30,3 +30,16 @@ SW01 har Connected-locally router imellem VLAN's og PF01 som gateway-of-last-res
 
 På PF01, har vi lavet statiske ruter ind til de subnets den ikke selv router
 ![](https://i.imgur.com/U4OBkig.png)
+
+# DMZ
+
+Vores DMZ zone er et fysisk interface på PF01 med ip adresse 172.16.66.1
+Webserveren er fysisk over på en anden bare-metal host end pf01, måden hvorpå vi så har fået disse ført logisk sammen på, er ved at vi har lavet et trunk link op til Host 2, vi har så gjort Hosten opmærksom på at det er et trunk link og så kan vi så konfigurere de virtuelle netværkskort til at "tagge" trafikken, dette er selvfølgelig noget der bliver sat i bare-metal host og ikke i selve operativ systemet.
+
+Fra zonen af opretter vi regler som dette:
+![](https://i.imgur.com/IYMOpVI.png)
+
+Den første opretter laver et "pass" på en regel om at hosts i DMZ nettet godt må kontakte DNS service på modsatte interface. 
+
+Næste regel laver et "inverse" match som basically betyder "anything but this" hvilket vil sige vi opretter et "pass" regel hvor at den tillader alt bortset fra en ip list hvor alle RFC1918 adresser er defineret. 
+
