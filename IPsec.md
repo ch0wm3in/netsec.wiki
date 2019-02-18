@@ -12,7 +12,7 @@ Remote gateway, siger sig selv. Dette er modpartens (som regel) WAN facing IP.
 
 Authentication, benytter vi os af PSK som er en forhåndsdelt secret. Det vil sige at man skal gemme koden man benytter og plotte den ind i SITE 2 opsætningen senere hen.
 
-# SITE 2 P2
+# SITE 1 P2
 
 ![](https://i.imgur.com/Z5xl6tr.png)
 
@@ -23,3 +23,10 @@ Under encryption algorithms har vi valgt at gå med AES-GCM, dette betyder for d
 
 
 
+# SITE 2 P1 og P2
+
+
+Her vil det næsten være samme opsætning bortset fra 
+
+* Remote gateway IP
+* Local og Remote subnet skal byttes rundt på hinanden. 
