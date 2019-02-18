@@ -18,16 +18,11 @@ Her installere vi "Active Directory Domain Services" og "Network Policy and Acce
 For nemhedens skyld har vi brugt Gruppen "Domain Admin" som gruppen der får adgang til at logge på netværksenhederne. Der er oprettet en bruger til os hver dom har adgang til domain admin gruppen. Idelt ville man have specifike grupper til de forskellige login typer. Dog er både PFSense og Cisco Switchene netværksudstyr og ville muligvis være i samme gruppe. men en spicifik gruppe til disse kunne evnetuel være "Cisco-Admins" og "PFSense-Admins".
 
 4. Når de ønskede brugere og grupper er oprettet kan man begynde at opsætte radius serveren.
-Det første man skal gøre under denne opsætning er at registrere serveren i domænet som vist på nedestående billede. 
+Det første man skal gøre under denne opsætning er at registrere serveren i domænet ved at højre klikke på NPS (local), som vist på nedestående billede.
+
 ![](https://i.imgur.com/iOjvxcN.png)
 
-5. Efter serveren er registreret i domænet tilfæjes en "Radius Client" Med et Navn der bedst identificere enheden der skal forbinde. Herefter tilføjes IP-Adressen på enheden der kommer til at forbinde til serveren. Denne IP-adresse kan enten være en spicifik adresse eller et range af adresser. en spicifik adresse skrives bare som "172.16.100.1" (Som vi har brugt) eller for et range af adresser kan det defineres som "172.16.100.0/24" eller "172.16.0.0/16" alt efter ens opsætning og hvad man har brug for. Jo færre adresser man tilføjer som har adgang jo bedre og sikre er det. 
+5. Efter serveren er registreret i domænet tilføjes en "Radius Client" Med et Navn "Friendly name" der bedst identificere enheden der skal forbinde. Herefter tilføjes IP-Adressen på enheden der kommer til at forbinde til serveren. Denne IP-adresse kan enten være en spicifik adresse eller et range af adresser. En spicifik adresse skrives bare som "172.16.100.1" (Som vi har brugt) eller for et range af adresser kan det defineres som "172.16.100.0/24" eller "172.16.0.0/16" alt efter ens opsætning og hvad man har brug for. Jo færre adresser man tilføjer som har adgang jo bedre og sikre er det. 
 
-6. Efter man har tilføjet de ønskede Radius Clienter, opsættes en "Network Policy". Hvor Radius Clienten spicificere hvilke IP-Adresser der har adgang, så skal man i sin policy spicificere hvem der har adgang til enheden samt, hvilke rettigheder man skal have på enheden. 
-
-# Work In Progress
-
-
-
-
- 
+6. Efter man har tilføjet de ønskede Radius Clienter, opsættes en "Network Policy". Hvor Radius Clienter spicificere hvilke IP-Adresser der har adgang, så skal man i sin policy spicificere hvem der har adgang samt, hvilke rettigheder de skal have på enheden.
+Vi har brugt 
