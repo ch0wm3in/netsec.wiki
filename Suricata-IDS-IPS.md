@@ -46,3 +46,8 @@ For at få reglen i IPS mode gøres følgende:
 Reglen blocker nu hvis man prøver at eksekvere følgende Cross-site scripting forsøg i url på sin browser udefra
 
 `http://[target]/imc/login.jsf?loginForm%3a_link_hidden_=&javax.faces.ViewState=%3C/textarea%3E%3Cscript%3Ealert(1)%3C/script%3E`
+
+
+Dette er testet og virker meget fint
+
+![](https://i.imgur.com/v6oJXmP.png)
