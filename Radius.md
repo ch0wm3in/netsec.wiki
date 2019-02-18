@@ -27,5 +27,5 @@ Det første man skal gøre under denne opsætning er at registrere serveren i do
 [<img src="https://i.imgur.com/0z1JyHMm.png">](https://i.imgur.com/0z1JyHM.png)
 
 6. Efter man har tilføjet de ønskede Radius Clienter, opsættes en "Network Policy". Hvor Radius Clienter spicificere hvilke IP-Adresser der har adgang, så skal man i sin policy spicificere hvem der har adgang samt, hvilke rettigheder de skal have på enheden.
-Vi har brugt 
+Det er er vi bruger gruppen "Domain admins" til at 
 
