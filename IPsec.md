@@ -18,7 +18,7 @@ Authentication, benytter vi os af PSK som er en forhåndsdelt secret. Det vil si
 
 I Phase 2, efter authentication definerer man hvilke subnets der er local og remote, dette vil som regel være omvendt modsat. 
 
-Under encryption algorithms har vi valgt at gå med AES-GCM, dette betyder for det første at vi i skal benytte os af en hash algorithm da det er indbygget, udover det, er der bedre performance i GCM end noget andet da vi så kan benytte os af AES-NI instruktions sættet i Vore i7 cpu'er som markant forbedre throughput over IPsec tunnellen, da kryptering som udgangspunkt gør hastigheden langsommere. 
+Under encryption algorithms har vi valgt at gå med AES-GCM, dette betyder for det første at vi **IKKE** skal benytte os af en hash algorithm da det er indbygget, udover det, er der bedre performance i GCM end noget andet da vi så kan benytte os af AES-NI instruktions sættet i Vore i7 cpu'er som markant forbedre throughput over IPsec tunnellen, da kryptering som udgangspunkt gør hastigheden langsommere. 
 
 
 
