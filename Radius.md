@@ -45,15 +45,15 @@ Efter Radius Clients og Policies er sat op på serveren er den klar til at netv�
 Efter serveren er sat op så er opsætningen på netværksenhederne simple.
 Der er i bund og grund bare at indsætte Server IP-adresse og autoriserings metode så spm MS-CHAP-V2 og PAP. og så er man kørende, se nedenstående for mere detalje. 
 #### Cisco enheder
-Før man begynder at tilslutte enhederne til Radius sereren har vi sat dem op til SSHv2 som beskrevet i "" med AAA.
+Før man begynder at tilslutte enhederne til Radius sereren har vi sat dem op til SSHv2 som beskrevet i [Sikkerhed på Cisco enheder](https://github.com/ch0wm3in/netsec/wiki/Sikkerhed-p%C3%A5-Cisco-enheder) med AAA.
 For det Radius specifikke har vi opsat følgende.  
 [<img src="https://i.imgur.com/MWcrXWF.png">](https://i.imgur.com/MWcrXWF.png)  
 Kommandoen `ip radius source-interface Vlan100`
 bruges til at bestemme hvilket interface der bruges og dermed hvilken IP-adresse Radius serveren ser som Source adresse. Det er sat op for bed at kunne forudse hvilken adresse der skulle opsættes under "Radius Clients" under server opsætningen.  
 Kommandoen `radius-server host 172.16.100.10 key "Shared Secret"` er brugt til opsætning af anden linje på ovenstående billede. Auth-port og acct-port er standard porte der bliver tilføjet hvis ikke der spicificeres andet i kommandoen. Disse er legacy porte til Radius i fælge Microsoft.
 Når disse kommandoer er opsat er enheden konfigureret til at kunne bruge Radius serveren men bruger den ikke før Group radius er tilføjet under AAA Authentication og Authorization.   
-[<img src="https://i.imgur.com/kGvTqdP.png">](https://i.imgur.com/kGvTqdP.png)
-Den tidligere AAA opsætning fra "" fjernes (Bortset fra linjen med "CONSOLE none") og sættes herefter op med nøjagtig samme som på billedet.  
+[<img src="https://i.imgur.com/kGvTqdP.png">](https://i.imgur.com/kGvTqdP.png)  
+Den tidligere AAA opsætning fra [Sikkerhed på Cisco enheder](https://github.com/ch0wm3in/netsec/wiki/Sikkerhed-p%C3%A5-Cisco-enheder) fjernes (Bortset fra linjen med "CONSOLE none") og sættes herefter op med nøjagtig samme som på billedet.  
 `aaa authentication login default group radius local`  
 `aaa authorization exec default group radius local`
 
