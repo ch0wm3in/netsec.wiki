@@ -4,7 +4,8 @@ Når man har bootet og fulgt installationen af Pfsense fra et medie af, skal man
 WAN og LAN
 
 Man vil på shell blive præsenteret for en guided opsætning som spørger efter hvilket interface der hvad. 
---Billede her--
+
+![](https://lh3.googleusercontent.com/PGCR6xMTFtSc1qMFDotuvQPFTJr_DaYrNfkVZo4ty-0w4BrApx9pWZxUfgu-QgVN2I0NMrr5EodnJVlF5pc8=s1024)
 
 Pr. default vil WAN prøve at trække en IP via DHCP, dette kan først ændres senere.
 
