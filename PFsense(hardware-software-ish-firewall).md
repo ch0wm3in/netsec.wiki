@@ -5,7 +5,7 @@ WAN og LAN
 
 Man vil på shell blive præsenteret for en guided opsætning som spørger efter hvilket interface der hvad. 
 
-![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhxWjAplVVcQ84ZzoZxrmS3uczE4OtCJ5CqnX8RMf-QcslACPuAQ)
+![](https://www.christofvg.be/2019/01/12/pfSense-on-Azure-Part-2-Install-pfSense/pfSense%20configuration%202.png)
 
 Pr. default vil WAN prøve at trække en IP via DHCP, dette kan først ændres senere.
 
