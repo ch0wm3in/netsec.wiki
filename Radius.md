@@ -43,6 +43,10 @@ Efter Radius Clients og Policies er sat op på serveren er den klar til at netv�
 Efter serveren er sat op så er opsætningen på netværksenhederne simple.
 Der er i bund og grund bare at indsætte Server IP-adresse og autoriserings metode så spm MS-CHAP-V2 og PAP. og så er man kørende, se nedenstående for mere detalje. 
 #### Cisco enheder
+Før man begynder at tilslutte enhederne til Radius sereren har vi sat dem op til SSHv2 som beskrevet i "" med AAA.
+For det Radius specifikke har vi opsat følgende.  
+[<img src="https://i.imgur.com/MWcrXWF.png">](https://i.imgur.com/MWcrXWF.png) 
+[<img src="https://i.imgur.com/kGvTqdP.png">](https://i.imgur.com/kGvTqdP.png) 
 
 #### PFSense
 For at autorisere med en PFSense enhed bruges den tidligere nævnde Class "admins" som er en indbygget standard gruppe i PFSense styresystemet. For at sætte en PFSense enhed op til at bruge en Radius server skal man ind under "System/User manager/Authentication Servers" og opsætte følgende. 
