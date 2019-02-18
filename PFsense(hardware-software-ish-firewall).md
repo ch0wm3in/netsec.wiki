@@ -11,4 +11,16 @@ Pr. default vil WAN prøve at trække en IP via DHCP, dette kan først ændres s
 Efter ovenstående sætter man LAN zonen op, her vil den pr. default sætte 192.168.1.0/24 som standard subnet, og give en DHCP service hertil. 
 Dette kan også først ændres efter initial setup. 
 
-# Vores ændringer
+# IP Scopes
+
+Som det første kører vi 172.16.0.0/12 subnet i begge sites, som så er yderligere subnettet til 172.16.0.0/16 til Site 1, og 172.17.0.0/16 til Site 2.
+Vi har valgt ikke at give hvert VLAN en Zone på Firewall, derfor kører ting som Monitornet/Managment net, Klient net og Server net via LAN zonen, hvis de eksempelvis skal ud på Internettet, dog vil pakker aldrig nå Firewall hvis der routes imellem disse subnets, da det håndteres af vores Layer 3 switches.(Dette gælder ikke DMZ!)
+
+For at kunne få disse subnets ud af PF eller over til andres steder, skal de defineres som regel.
+Under hver zone på PFsense, har man en zone hvor i der kan laves regler, ligesom man kender de fra Cisco ACL, vil der være implicit deny, hvis ingen regel matcher. 
+
+![](https://i.imgur.com/dn1dZBF.png)
+
+I ovenstående regel har vi tilladt 172.16.0.0/16 net udfra LAN zonen, som er linket til et fysisk interface der går i 172.16.10.0/24 net.
+
+Her er PF01 sat som 172.16.10.1, og så har SW01 et Routing-SVI med IP 172.16.10.2 
