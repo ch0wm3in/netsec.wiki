@@ -43,5 +43,5 @@ Den første opretter laver et "pass" på en regel om at hosts i DMZ nettet godt 
 
 Næste regel laver et "inverse" match som basically betyder "anything but this" hvilket vil sige vi opretter et "pass" regel hvor at den tillader alt bortset fra en ip list hvor alle RFC1918 adresser er defineret. 
 
-Da en PFsense firewall er statefull, vil udefrakommende hosts sagtens kunne kontakte den og den svare tilbage men aldrig omvendt. 
+Da en PFsense firewall er statefull, vil udefrakommende hosts sagtens kunne kontakte den og den svare tilbage men aldrig omvendt.
 
