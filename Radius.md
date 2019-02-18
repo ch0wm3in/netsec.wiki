@@ -18,14 +18,32 @@ Her installere vi "Active Directory Domain Services" og "Network Policy and Acce
 For nemhedens skyld har vi brugt Gruppen "Domain Admin" som gruppen der får adgang til at logge på netværksenhederne. Der er oprettet en bruger til os hver dom har adgang til domain admin gruppen. Idelt ville man have specifike grupper til de forskellige login typer. Dog er både PFSense og Cisco Switchene netværksudstyr og ville muligvis være i samme gruppe. men en spicifik gruppe til disse kunne evnetuel være "Cisco-Admins" og "PFSense-Admins".
 
 4. Når de ønskede brugere og grupper er oprettet kan man begynde at opsætte radius serveren.
-Det første man skal gøre under denne opsætning er at registrere serveren i domænet ved at højre klikke på NPS (local), som vist på nedestående billede.
-
+Det første man skal gøre under denne opsætning er at registrere serveren i domænet ved at højre klikke på NPS (local), som vist på nedestående billede.  
 [<img src="https://i.imgur.com/iOjvxcNl.png">](https://i.imgur.com/iOjvxcNl.png)
 
-5. Efter serveren er registreret i domænet tilføjes en "Radius Client" Med et Navn "Friendly name" der bedst identificere enheden der skal forbinde. Herefter tilføjes IP-Adressen på enheden der kommer til at forbinde til serveren. Denne IP-adresse kan enten være en spicifik adresse eller et range af adresser. En spicifik adresse skrives bare som "172.16.100.1" (Som vi har brugt) eller for et range af adresser kan det defineres som "172.16.100.0/24" eller "172.16.0.0/16" alt efter ens opsætning og hvad man har brug for. Jo færre adresser man tilføjer som har adgang jo bedre og sikre er det. Se billede nedenfor for denne opsætning (Klik for større billede)
-
+5. Efter serveren er registreret i domænet tilføjes en "Radius Client" Med et Navn "Friendly name" der bedst identificere enheden der skal forbinde. Herefter tilføjes IP-Adressen på enheden der kommer til at forbinde til serveren. Denne IP-adresse kan enten være en spicifik adresse eller et range af adresser. En spicifik adresse skrives bare som "172.16.100.1" (Som vi har brugt) eller for et range af adresser kan det defineres som "172.16.100.0/24" eller "172.16.0.0/16" alt efter ens opsætning og hvad man har brug for. Jo færre adresser man tilføjer som har adgang jo bedre og sikre er det. Se billede nedenfor for denne opsætning (Klik for større billede)  
 [<img src="https://i.imgur.com/0z1JyHMm.png">](https://i.imgur.com/0z1JyHM.png)
 
-6. Efter man har tilføjet de ønskede Radius Clienter, opsættes en "Network Policy". Hvor Radius Clienter spicificere hvilke IP-Adresser der har adgang, så skal man i sin policy spicificere hvem der har adgang samt, hvilke rettigheder de skal have på enheden.
-Det er er vi bruger gruppen "Domain admins" til at 
+6. Efter man har tilføjet de ønskede Radius Clienter, opsættes en "Network Policy". Hvor Radius Clienter spicificere hvilke IP-Adresser der har adgang, så skal man i sin policy specificere hvem der har adgang samt, hvilke rettigheder de skal have på enheden.
+Det er her vi bruger gruppen "Domain admins" til at bestemme hvem der er autoriseret til at forbinde til vores netværksudstyr. Dette specificere vi under betingelser "conditions". Da vi både bruger Radius til at logge på vores PFSense og vores cisco switches, laver vi to policies.
+[<img src="https://i.imgur.com/GiW1PHw.png">](https://i.imgur.com/GiW1PHw.png)  
+Disse polisies er prioriteret fra top til bund, hvor hvis den rammer en policy som matcher ens betingelser, så går den ikke længere ned. Derfor har vi opsat endnu en betingelse under vores Cisco policy der bruger "Friendly Name" som er spicificeret under Radius clienter. Ved at standardisere vores navne her kan man lave en general betingelse med et "?" på enden for at match flere enheder. Dette betyder i steder for at lave flere policies, hvor vi har en med "SW01" og en med "SW02" så laver vi en med "SW?" som matcher begge enheder.  
+Efter "Conditions" fanen kommer man til Constraints, her har vi mulighed vor at bruge MS-CHAP-v2 på vores PFSense til at kryptere trafikken under autorisering. Dette er ikke en mulighed ved vores Cisco switches, så disse bunkter er slået fra på vores policy til Cisco enhederne og i stedet er PAP,SPAP valgt i stedet.  
+[<img src="https://i.imgur.com/KX6Mjzb.png">](https://i.imgur.com/KX6Mjzb.png)  
+Grunden til at det ikke er muligt at bruge CHAP til denne forbindelse er at vi bruge VTY line, havde vi brugt PPP til at forbinde remotely til enhederne, kunne vi have brugt CHAP. Umiddelbart understytter Cisco enheder ikke MS-CHAP/MS-CHAP-v2. Da denne forbindelse til netværksenhederne kun vil foregå i vores egne subnet og ikke bliver routet ud på internettet er dette ikke et stort problem.
+Når constraints er sat op så mangler vi bare fanen settings hvor vi indstiller hvad Radius serveren sender til netværksenheden for at fortælle den at brugeren er autoriseret.
+Her tager vi under "Standard" menu punktet og fjerner alle attributes som er standard og indsætter en ny.   
+For PFSense indsættes en "Class" med værdien "admins" som matcher en gruppe på enhederne som giver adgang.
+[<img src="https://i.imgur.com/pNPOlOz.png">](https://i.imgur.com/pNPOlOz.png)  
+For Cisco Switches indsættes et "Service-Type" attribut med værdien "Login" hvorefter vi under "Vendor Specific" opsætter en attribut ved navn "Cisco-AV-Pair" Vendor "Cisco" og værdien "shell:priv-lvl=15". Denne værdi fortæller Cisco enheden at denne bruger har Priveledge level 15 som er den højeste mulige rettighed.  
+[<img src="https://i.imgur.com/wUIO5i0.png">](https://i.imgur.com/wUIO5i0.png)  
+Efter Radius Clients og Policies er sat op på serveren er den klar til at netværksenhederne sættes op.
 
+### Netværksenheder
+Efter serveren er sat op så er opsætningen på netværksenhederne simple.
+Der er i bund og grund bare at indsætte Server IP-adresse og autoriserings metode så spm MS-CHAP-V2 og PAP. og så er man kørende, se nedenstående for mere detalje. 
+#### Cisco enheder
+
+#### PFSense
+
+https://imgur.com/bfOq0dG.png
