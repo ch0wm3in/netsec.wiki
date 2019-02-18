@@ -10,7 +10,15 @@ Key exchange version, skal matche modpart, den er ikke bagud kompatibel.
 
 Remote gateway, siger sig selv. Dette er modpartens (som regel) WAN facing IP.
 
-Authentication, benytter vi os af PSK som er en forhåndsdelt secret. Det vil sige at man skal gemme koden man benytter og plotte den ind i SITE 2 opsætningen senere hen. 
+Authentication, benytter vi os af PSK som er en forhåndsdelt secret. Det vil sige at man skal gemme koden man benytter og plotte den ind i SITE 2 opsætningen senere hen.
+
+# SITE 2 P2
+
+![](https://i.imgur.com/Z5xl6tr.png)
+
+I Phase 2, efter authentication definerer man hvilke subnets der er local og remote, dette vil som regel være omvendt modsat. 
+
+Under encryption algorithms har vi valgt at gå med AES-GCM, dette betyder for det første at vi i skal benytte os af en hash algorithm da det er indbygget, udover det, er der bedre performance i GCM end noget andet da vi så kan benytte os af AES-NI instruktions sættet i Vore i7 cpu'er som markant forbedre throughput over IPsec tunnellen, da kryptering som udgangspunkt gør hastigheden langsommere. 
 
 
 
