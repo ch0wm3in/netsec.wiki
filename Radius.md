@@ -45,5 +45,10 @@ Der er i bund og grund bare at indsætte Server IP-adresse og autoriserings meto
 #### Cisco enheder
 
 #### PFSense
+For at autorisere med en PFSense enhed bruges den tidligere nævnde Class "admins" som er en indbygget standard gruppe i PFSense styresystemet. For at sætte en PFSense enhed op til at bruge en Radius server skal man ind under "System/User manager/Authentication Servers" og opsætte følgende. 
+[<img src="https://imgur.com/bfOq0dG.png">](https://imgur.com/bfOq0dG.png)  
 
-https://imgur.com/bfOq0dG.png
+Efter dette er sat op skal man ind under "System/User manager/Settings" og vælge den opsatte server i stedet for Local Database for at den begynder at bruge sin Radius server. I vores tilfælde er det adra01 vi skulle vælge her som er navnet det blev indtastet ovenfor.
+[<img src="https://i.imgur.com/ZZltYGX.png">](https://i.imgur.com/ZZltYGX.png)  
+
+
