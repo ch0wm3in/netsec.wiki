@@ -94,7 +94,7 @@ Dette gjorde vi ved at tage en range af interfaces og sætte dem om på følgend
 Det vil komme til at se sådanne ud:  
 [<img src="https://i.imgur.com/odIpQWn.png">](https://i.imgur.com/odIpQWn.png)  
 3. Vores VLAN kan ses nedenfor med navn og status.  
-[<img src="https://i.imgur.com/xTwc2Yp.png">](https://i.imgur.com/xTwc2Yp.png)  
+[<img src="https://i.imgur.com/wh7GeEh.png">](https://i.imgur.com/wh7GeEh.png)  
 Som der kan ses så har vi Vlan, 10,90,99,100,500,666 sat op. Vlan 99 er sat op på samme måde som VLAN 10 men med port security og vises i sektionen med port security. Som man kan se har vi navgivet vores VLAN 500 til Blackhole og denne er suspenderet. Dette betyder at man ikke kan få netværk hvis man sidder i en port med access til dette vlan, som en ekstra sikkerhed. VLAN 10,90,99,100 routes via SVI'er men VLAN 500,666 gør ikke. VLAN 666 er vores DMZ som derfor kører gennem vores Firewall for at begrænse adgangen derigennem.
 
 ### Port security
