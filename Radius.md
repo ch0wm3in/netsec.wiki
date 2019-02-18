@@ -1,10 +1,12 @@
 # Radius Server
 I dette projekt har vi implementeret 2 Radius serverefor at kunne logge på netværksenheder ved at bruge Windows credentials.
 Disse er sat op med én på hver lokation og hver fungere kun som server for sin egne lokation. Ideelt set ville vi sætte dem op til at være redundante, men vi valgte ikke at fokusere på dette på grund af tid. Dog er det ikke noget der bør tage meget længere tid da vi har en Site-to-Site VPN forbindelse.
+Under forklaring af opsætningen kigger vi kun på Site 1 som eksempel. Den samme opsætning vil skulle opsættes på Site 2 til den sites server med rette IP-adresser. 
 
 ## Setup
 Vi bruger vores Microsoft ADDS servere (ADRA01, ADRA02) for bruger databasen og sætter en Network Policy Server (NPS) op på denne. 
 Da vi bruger disse Radius servere til vores Switches og vores PFSense skal der laves nogle forskellige policies som gør det lidt mere avanceret men ikke meget. Hvordan dette sættes op kommer lidt senere i dette afsnit.
+
 
 ### Windows Server (NPS)
 Windows server har en indbygget Radius server funktion der hedder Network Policu Server. Denne funktion bruger vi til at lave denne Radius server.
@@ -45,14 +47,19 @@ Der er i bund og grund bare at indsætte Server IP-adresse og autoriserings meto
 #### Cisco enheder
 Før man begynder at tilslutte enhederne til Radius sereren har vi sat dem op til SSHv2 som beskrevet i "" med AAA.
 For det Radius specifikke har vi opsat følgende.  
-[<img src="https://i.imgur.com/MWcrXWF.png">](https://i.imgur.com/MWcrXWF.png) 
-[<img src="https://i.imgur.com/kGvTqdP.png">](https://i.imgur.com/kGvTqdP.png) 
+[<img src="https://i.imgur.com/MWcrXWF.png">](https://i.imgur.com/MWcrXWF.png)  
+Kommandoen `ip radius source-interface Vlan100`
+bruges til at bestemme hvilket interface der bruges og dermed hvilken IP-adresse Radius serveren ser som Source adresse. Det er sat op for bed at kunne forudse hvilken adresse der skulle opsættes under "Radius Clients" under server opsætningen.  
+Kommandoen `radius-server host 172.16.100.10 key "Shared Secret"` er brugt til opsætning af anden linje på ovenstående billede. Auth-port og acct-port er standard porte der bliver tilføjet hvis ikke der spicificeres andet i kommandoen. Disse er legacy porte til Radius i fælge Microsoft.
+Når disse kommandoer er opsat er enheden konfigureret til at kunne bruge Radius serveren men bruger den ikke før Group radius er tilføjet under AAA Authentication og Authorization.   
+[<img src="https://i.imgur.com/kGvTqdP.png">](https://i.imgur.com/kGvTqdP.png)
+Den tidligere AAA opsætning fra "" fjernes (Bortset fra linjen med "CONSOLE none") og sættes herefter op med nøjagtig samme som på billedet.  
+`aaa authentication login default group radius local`  
+`aaa authorization exec default group radius local`
 
 #### PFSense
 For at autorisere med en PFSense enhed bruges den tidligere nævnde Class "admins" som er en indbygget standard gruppe i PFSense styresystemet. For at sætte en PFSense enhed op til at bruge en Radius server skal man ind under "System/User manager/Authentication Servers" og opsætte følgende. 
 [<img src="https://imgur.com/bfOq0dG.png">](https://imgur.com/bfOq0dG.png)  
 
 Efter dette er sat op skal man ind under "System/User manager/Settings" og vælge den opsatte server i stedet for Local Database for at den begynder at bruge sin Radius server. I vores tilfælde er det adra01 vi skulle vælge her som er navnet det blev indtastet ovenfor.
-[<img src="https://i.imgur.com/ZZltYGX.png">](https://i.imgur.com/ZZltYGX.png)  
-
-
+[<img src="https://i.imgur.com/ZZltYGX.png">](https://i.imgur.com/ZZltYGX.png)
